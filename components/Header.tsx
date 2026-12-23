@@ -29,7 +29,7 @@ export function Header() {
             WANLU&nbsp;JADE
           </span>
           <span className="mt-1 text-[10px] tracking-label uppercase text-ink-muted">
-            万璐翡翠
+            萬祿珠寶
           </span>
         </Link>
 
