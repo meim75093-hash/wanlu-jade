@@ -4,7 +4,7 @@ const channels = [
   {
     label: "WhatsApp",
     sub: "一对一视频",
-    href: "https://wa.me/00000000000",
+    href: "https://wa.me/84523946738",
     icon: MessageCircle
   },
   {
