@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MessageCircle, Send } from "lucide-react";
+import { MessageCircle, Send, Facebook, Instagram, AtSign } from "lucide-react";
 import { Header } from "@/components/Header";
 import { StoneCard } from "@/components/StoneCard";
 import { ContactButtons } from "@/components/ContactButtons";
@@ -245,7 +245,7 @@ export default function Home() {
             WANLU&nbsp;JADE
           </p>
           <p className="mt-2 text-[10px] tracking-label uppercase text-ink-muted">
-            万璐翡翠 · Source Jadeite
+            萬祿珠寶 · Source Jadeite
           </p>
           <div className="mx-auto mt-6 h-px w-12 bg-celadon" />
           <p className="serif mx-auto mt-6 max-w-md text-[14px] leading-[1.85] text-ink-soft">
@@ -255,6 +255,20 @@ export default function Home() {
           <p className="mt-8 display-italic text-[13px] leading-[1.7] text-ink-muted">
             All stones are real. All risks are stated. All prices are private.
           </p>
+          <div className="mt-10 flex items-center justify-center gap-3">
+            <a aria-label="Facebook 萬祿珠寶 WANLU JADE" className="flex h-10 w-10 items-center justify-center border border-ink/40 text-ink transition hover:bg-ink hover:text-parchment" href="https://www.facebook.com/profile.php?id=61597694682540" rel="noreferrer" target="_blank">
+              <Facebook className="h-4 w-4" />
+            </a>
+            <a aria-label="Instagram" className="flex h-10 w-10 items-center justify-center border border-ink/40 text-ink transition hover:bg-ink hover:text-parchment" href="https://www.instagram.com/xiyuanzb" rel="noreferrer" target="_blank">
+              <Instagram className="h-4 w-4" />
+            </a>
+            <a aria-label="Threads" className="flex h-10 w-10 items-center justify-center border border-ink/40 text-ink transition hover:bg-ink hover:text-parchment" href="https://www.threads.net/@xiyuanzb" rel="noreferrer" target="_blank">
+              <AtSign className="h-4 w-4" />
+            </a>
+            <a aria-label="WhatsApp" className="flex h-10 w-10 items-center justify-center border border-ink/40 text-ink transition hover:bg-ink hover:text-parchment" href="https://wa.me/84523946738" rel="noreferrer" target="_blank">
+              <MessageCircle className="h-4 w-4" />
+            </a>
+          </div>
           <p className="mt-10 text-[10px] tracking-label uppercase text-ink-muted">
             © {new Date().getFullYear()} Wanlu Jade
           </p>
@@ -266,7 +280,7 @@ export default function Home() {
         <div className="grid grid-cols-3 gap-2">
           <a
             className="flex flex-col items-center justify-center gap-1 bg-celadon py-2.5 text-ink"
-            href="https://wa.me/00000000000"
+            href="https://wa.me/84523946738"
           >
             <MessageCircle className="h-4 w-4" />
             <span className="text-[10px] tracking-label uppercase font-medium">WhatsApp</span>
