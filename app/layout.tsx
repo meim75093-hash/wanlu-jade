@@ -42,9 +42,9 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Wanlu Jade 万璐翡翠 | 缅甸翡翠原石源头看货",
+  title: "萬祿珠寶 WANLU JADE | 缅甸翡翠原石源头看货",
   description:
-    "Wanlu Jade 万璐翡翠，面向全球华人藏家，提供缅甸翡翠原石、半明料、改口料与高端色料。自然光视频、打灯视频、直播看货，先看清楚风险再决定。",
+    "萬祿珠寶 WANLU JADE，面向全球华人藏家，提供缅甸翡翠原石、半明料、改口料与高端色料。自然光视频、打灯视频、直播看货，先看清楚风险再决定。",
   keywords: [
     "翡翠原石",
     "缅甸翡翠",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     "Burmese jade"
   ],
   openGraph: {
-    title: "Wanlu Jade 万璐翡翠",
+    title: "萬祿珠寶 WANLU JADE",
     description: "缅甸翡翠原石源头看货，视频复核后再决定。",
     type: "website",
     locale: "zh_CN"
