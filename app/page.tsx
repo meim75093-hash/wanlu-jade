@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { MessageCircle, Send, Facebook, Instagram, AtSign } from "lucide-react";
+import { MessageCircle, Send, Facebook, Instagram, AtSign, ShoppingBag } from "lucide-react";
 import { Header } from "@/components/Header";
-import { StoneCard } from "@/components/StoneCard";
+import { Catalogue } from "@/components/Catalogue";
 import { ContactButtons } from "@/components/ContactButtons";
 import { Assistant } from "@/components/Assistant";
 import { VideoShowcase } from "@/components/VideoShowcase";
-import { stones } from "@/data/stones";
+import { OrderSheet } from "@/components/OrderSheet";
+import { OrderButton } from "@/components/OrderButton";
 
 const heroImage = "/stones/hero.jpg";
 
@@ -101,10 +102,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 space-y-20 sm:space-y-28 lg:space-y-36">
-            {stones.map((stone, index) => (
-              <StoneCard index={index} key={stone.id} stone={stone} />
-            ))}
+          <div className="mt-12">
+            <Catalogue />
           </div>
 
           <div className="mt-20 border-t border-ink/85 pt-6 text-center">
@@ -277,7 +276,14 @@ export default function Home() {
 
       {/* Mobile sticky inquire bar */}
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-4 gap-2">
+          <OrderButton
+            ariaLabel="下單"
+            className="flex min-h-[48px] flex-col items-center justify-center gap-1 bg-ink py-2.5 text-parchment"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            <span className="text-[10px] tracking-label uppercase font-medium">下單</span>
+          </OrderButton>
           <a
             className="flex flex-col items-center justify-center gap-1 bg-celadon py-2.5 text-ink"
             href="https://wa.me/84523946738"
@@ -301,6 +307,8 @@ export default function Home() {
           </a>
         </div>
       </div>
+
+      <OrderSheet />
     </main>
   );
 }

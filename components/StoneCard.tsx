@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Stone } from "@/data/stones";
+import { OrderButton } from "@/components/OrderButton";
+import { WHATSAPP_NUMBER } from "@/lib/order";
 
 const statusLabel: Record<Stone["status"], string> = {
   AVAILABLE: "可约视频",
@@ -64,6 +66,17 @@ export function StoneCard({ stone, index }: { stone: Stone; index: number }) {
           <span className="tnum">{stone.weight}</span>
         </div>
 
+        <div className="mt-4 flex flex-wrap gap-2" aria-label="分類標籤">
+          {[stone.mine, stone.water, stone.colorTone, stone.kind].map((tag) => (
+            <span
+              className="border border-hairline px-2.5 py-1 text-[11px] leading-none text-ink-muted"
+              key={tag}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
         <p className="serif mt-6 text-[15px] leading-[1.85] text-ink-soft sm:text-base">
           {stone.note}
         </p>
@@ -79,12 +92,29 @@ export function StoneCard({ stone, index }: { stone: Stone; index: number }) {
           <Row label="估价 Estimate">{stone.estimate}</Row>
         </dl>
 
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mt-7">
+          <OrderButton
+            ariaLabel={`我要這塊：LOT ${stone.lot} ${stone.titleZh}`}
+            className="inline-flex min-h-[48px] w-full items-center justify-center bg-ink px-6 font-sans text-[12px] font-medium uppercase tracking-label text-parchment transition hover:bg-celadon hover:text-ink sm:w-auto"
+            stoneId={stone.id}
+          >
+            我要這塊 · Order
+          </OrderButton>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a className="inquire-link" href="#inquire">
             Request private viewing
             <span className="arr" aria-hidden>→</span>
           </a>
-          <a className="inquire-link" href="https://wa.me/00000000000">
+          <a
+            className="inquire-link"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              `我想看 LOT ${stone.lot}「${stone.titleZh}」的自然光和壓燈視頻。`
+            )}`}
+            rel="noreferrer"
+            target="_blank"
+          >
             WhatsApp 视频
             <span className="arr" aria-hidden>→</span>
           </a>

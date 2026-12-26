@@ -5,6 +5,10 @@ export type Stone = {
   titleEn: string;
   category: string;
   origin: string;
+  mine: string;
+  water: string;
+  colorTone: string;
+  kind: string;
   weight: string;
   cover: string;
   estimate: string;
@@ -28,6 +32,10 @@ export const stones: Stone[] = [
     titleEn: "Mandalay Ice-Yang Green, Window Opened",
     category: "半明料 · Semi-cut",
     origin: "曼德勒货源 · 木那场口表现",
+    mine: "木那",
+    water: "冰種",
+    colorTone: "陽綠",
+    kind: "半明料",
     weight: "2.18 kg",
     cover: "/stones/lot-001.jpg",
     estimate: "面议",
@@ -49,6 +57,10 @@ export const stones: Stone[] = [
     titleEn: "Hpakant Lavender, Reworked Face",
     category: "改口料 · Reworked",
     origin: "会卡场口",
+    mine: "會卡",
+    water: "糯冰",
+    colorTone: "紫羅蘭",
+    kind: "改口料",
     weight: "4.36 kg",
     cover: "/stones/lot-002.jpg",
     estimate: "面议",
@@ -70,6 +82,10 @@ export const stones: Stone[] = [
     titleEn: "Ruili Black Skin, High Ice on Backlight",
     category: "原石 · Raw",
     origin: "瑞丽市场精选",
+    mine: "瑞麗市場",
+    water: "高冰",
+    colorTone: "無色/白",
+    kind: "原石",
     weight: "1.28 kg",
     cover: "/stones/lot-003.jpg",
     estimate: "面议",
