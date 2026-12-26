@@ -275,35 +275,35 @@ export default function Home() {
       </footer>
 
       {/* Mobile sticky inquire bar */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
-        <div className="grid grid-cols-4 gap-2">
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-white/95 px-3 py-1.5 backdrop-blur-md lg:hidden">
+        <div className="grid grid-cols-4 gap-1.5">
           <OrderButton
             ariaLabel="下單"
-            className="flex min-h-[48px] flex-col items-center justify-center gap-1 bg-ink py-2.5 text-parchment"
+            className="flex min-h-[38px] flex-row items-center justify-center gap-1.5 bg-ink py-1.5 text-parchment"
           >
-            <ShoppingBag className="h-4 w-4" />
+            <ShoppingBag className="h-4 w-4 shrink-0" />
             <span className="text-[10px] tracking-label uppercase font-medium">下單</span>
           </OrderButton>
           <a
-            className="flex flex-col items-center justify-center gap-1 bg-celadon py-2.5 text-ink"
+            className="flex flex-row items-center justify-center gap-1.5 bg-celadon py-1.5 text-ink"
             href="https://wa.me/84523946738"
           >
-            <MessageCircle className="h-4 w-4" />
-            <span className="text-[10px] tracking-label uppercase font-medium">WhatsApp</span>
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span className="text-[9px] tracking-label uppercase font-medium">WhatsApp</span>
           </a>
           <a
-            className="flex flex-col items-center justify-center gap-1 border border-ink py-2.5 text-ink"
+            className="flex flex-row items-center justify-center gap-1.5 border border-ink py-1.5 text-ink"
             href="https://line.me/ti/p/@wanlujade"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4 shrink-0" />
             <span className="text-[10px] tracking-label uppercase font-medium">LINE</span>
           </a>
           <a
-            className="flex flex-col items-center justify-center gap-1 border border-ink py-2.5 text-ink"
+            className="flex flex-row items-center justify-center gap-1.5 border border-ink py-1.5 text-ink"
             href="https://t.me/wanlujade"
           >
-            <Send className="h-4 w-4" />
-            <span className="text-[10px] tracking-label uppercase font-medium">Telegram</span>
+            <Send className="h-4 w-4 shrink-0" />
+            <span className="text-[9px] tracking-label uppercase font-medium">Telegram</span>
           </a>
         </div>
       </div>
