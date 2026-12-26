@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
 import { stones, type Stone } from "@/data/stones";
 import { ORDER_EVENT, WHATSAPP_NUMBER, type OrderEventDetail } from "@/lib/order";
+import { ScrollRow } from "@/components/ScrollRow";
 
 const PURPOSES = ["手鐲", "掛件", "收藏", "其他"] as const;
 const CONTACT_TYPES = ["WhatsApp", "微信", "郵箱"] as const;
@@ -114,7 +115,8 @@ export function OrderSheet() {
         onClick={() => setOpen(false)}
         type="button"
       />
-      <div className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto bg-white shadow-catalogue sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[32rem] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2">
+      <div className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col bg-white shadow-catalogue sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[32rem] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2">
+        <div className="overflow-y-auto">
         <div className="p-5 pb-8 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -135,7 +137,10 @@ export function OrderSheet() {
 
           {/* Stone picker */}
           <p className="label-sm mt-6 text-ink-muted">貨品 Lot</p>
-          <div className="-mr-5 mt-2 flex gap-2 overflow-x-auto pb-1 pr-5 sm:mr-0 sm:pr-0">
+          <ScrollRow
+            wrapperClassName="-mr-5 sm:mr-0"
+            className="mt-2 flex gap-2 overflow-x-auto pb-1 pr-5 sm:pr-0"
+          >
             {stones.map((s) => (
               <button
                 aria-pressed={s.id === stoneId}
@@ -151,7 +156,7 @@ export function OrderSheet() {
                 <span className="ml-2">{s.titleZh}</span>
               </button>
             ))}
-          </div>
+          </ScrollRow>
           <p className="serif mt-2 text-[13px] leading-[1.7] text-ink-muted">
             {stone.kind} · {stone.mine} · {stone.water} · {stone.colorTone} ·{" "}
             <span className="tnum">{stone.weight}</span> · {statusLabel[stone.status]} ·
@@ -218,21 +223,28 @@ export function OrderSheet() {
               <pre className="serif mt-2 whitespace-pre-wrap border border-hairline bg-parchment-soft p-4 text-[13px] leading-[1.8] text-ink-soft">
                 {orderText}
               </pre>
-              <a
-                className="btn-tiffany mt-4 w-full"
-                href={waLink}
-                rel="noreferrer"
-                target="_blank"
-              >
-                用 WhatsApp 發送給商家
-              </a>
-              <p className="mt-3 text-center text-[12px] leading-[1.7] text-ink-muted">
-                點按後會跳到 WhatsApp，訂單內容已經帶好，直接發送即可。
-                價格、尺寸、發貨在私聊裡確認。
-              </p>
             </div>
           )}
         </div>
+        </div>
+
+        {/* Send action stays pinned to the sheet footer once an order exists */}
+        {orderText && (
+          <div className="shrink-0 border-t border-hairline bg-white px-5 pb-6 pt-4 sm:px-8">
+            <a
+              className="btn-tiffany w-full"
+              href={waLink}
+              rel="noreferrer"
+              target="_blank"
+            >
+              用 WhatsApp 發送給商家
+            </a>
+            <p className="mt-3 text-center text-[12px] leading-[1.7] text-ink-muted">
+              點按後會跳到 WhatsApp，訂單內容已經帶好，直接發送即可。
+              價格、尺寸、發貨在私聊裡確認。
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

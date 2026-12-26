@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { stones, type Stone } from "@/data/stones";
 import { StoneCard } from "@/components/StoneCard";
+import { ScrollRow } from "@/components/ScrollRow";
 
 type FacetKey = "mine" | "water" | "colorTone" | "kind";
 
@@ -70,8 +71,9 @@ export function Catalogue() {
               <span className="label-sm w-10 shrink-0 pt-3.5 text-ink-muted">
                 {facet.label}
               </span>
-              <div
-                className="-mr-5 flex flex-1 gap-2 overflow-x-auto pb-1 pr-5 sm:mr-0 sm:flex-wrap sm:pr-0"
+              <ScrollRow
+                wrapperClassName="-mr-5 min-w-0 flex-1 sm:mr-0"
+                className="flex gap-2 overflow-x-auto pb-1 pr-5 sm:flex-wrap sm:pr-0"
                 role="group"
                 aria-label={facet.label}
               >
@@ -95,7 +97,7 @@ export function Catalogue() {
                     </button>
                   );
                 })}
-              </div>
+              </ScrollRow>
             </div>
           ))}
         </div>
