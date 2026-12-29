@@ -33,7 +33,7 @@ export default function Home() {
             缅甸翡翠原石，自源头甄选。每一块都先放到自然光与压灯下看明白，再谈价格。
           </p>
           <p className="hero-rise hero-rise-3 mx-auto mt-3 display-italic text-[13px] leading-[1.6] text-ink-muted sm:text-[14px]">
-            Burmese jadeite, brought to the light. Three lots, considered carefully.
+            Burmese jadeite, brought to the light. Four lots, considered carefully.
           </p>
 
           <div className="hero-rise hero-rise-4 mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -61,7 +61,7 @@ export default function Home() {
               />
             </div>
             <p className="mt-4 text-center text-[10px] tracking-label uppercase text-ink-muted">
-              Plate I &nbsp;·&nbsp; <span className="tnum">No. 001 — 003 · Spring 2026</span>
+              Plate I &nbsp;·&nbsp; <span className="tnum">No. 001 — 003 · WL1001 · Spring 2026</span>
             </p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function Home() {
               The Spring Selection.
             </p>
             <p className="tnum mt-4 text-[10px] tracking-label uppercase text-ink-muted">
-              Lots 001 — 003 · Spring 2026
+              Lots 001 — 003 · WL1001 · Spring 2026
             </p>
           </div>
 
@@ -108,10 +108,10 @@ export default function Home() {
 
           <div className="mt-20 border-t border-ink/85 pt-6 text-center">
             <p className="display-italic text-[14px] leading-[1.7] text-ink-muted sm:text-[15px]">
-              Catalogue closes 30 June 2026. More lots arrive each fortnight on Telegram.
+              New lots arrive as they are found — each one photographed in daylight and under the lamp first.
             </p>
             <p className="serif mt-1 text-[14px] text-ink-soft sm:text-[15px]">
-              本期到 6 月 30 日 · 每两周一批新料 · Telegram 频道先发
+              新料陸續上架 · 每塊先拍自然光與壓燈，再上架
             </p>
           </div>
         </div>
