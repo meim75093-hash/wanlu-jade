@@ -67,7 +67,7 @@ export function StoneCard({ stone, index }: { stone: Stone; index: number }) {
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2" aria-label="分類標籤">
-          {[stone.mine, stone.water, stone.colorTone, stone.kind].map((tag) => (
+          {Array.from(new Set([stone.mine, stone.water, stone.colorTone, stone.kind])).map((tag) => (
             <span
               className="border border-hairline px-2.5 py-1 text-[11px] leading-none text-ink-muted"
               key={tag}
