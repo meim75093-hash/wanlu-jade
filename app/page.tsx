@@ -145,12 +145,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* AI CONSULT */}
+      {/* AI CONSULT — hidden 2026-12-28 per 王婷：助手未配金鑰線上報錯，先隱藏，修好再恢復
       <section className="mt-24 sm:mt-32 lg:mt-44" id="consult">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Assistant />
         </div>
-      </section>
+      </section> */}
 
       {/* PROVENANCE */}
       <section className="mt-24 sm:mt-32 lg:mt-44" id="provenance">
