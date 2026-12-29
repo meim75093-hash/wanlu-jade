@@ -30,7 +30,6 @@ export function Header() {
 
         <nav className="hidden items-center justify-end gap-7 lg:flex">
           {[
-            ["Consult", "#consult"],
             ["Inquire", "#inquire"]
           ].map(([en, href]) => (
             <a
