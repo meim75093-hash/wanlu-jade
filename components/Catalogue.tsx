@@ -24,13 +24,13 @@ const FACETS: { key: FacetKey; label: string; en: string; options: string[] }[] 
     key: "colorTone",
     label: "色",
     en: "Colour",
-    options: ["陽綠", "紫羅蘭", "黃翡", "紅翡", "墨翠", "無色/白"]
+    options: ["陽綠", "紫羅蘭", "黃翡", "紅翡", "墨翠", "晴底", "無色/白"]
   },
   {
     key: "kind",
     label: "類型",
     en: "Type",
-    options: ["原石", "半明料", "改口料", "成品"]
+    options: ["原石", "半明料", "改口料", "開窗料", "成品"]
   }
 ];
 
