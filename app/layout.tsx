@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Bodoni_Moda, Noto_Serif_SC, ZCOOL_XiaoWei, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -44,7 +45,7 @@ const sans = Inter({
 export const metadata: Metadata = {
   title: "萬祿珠寶 WANLU JADE | 缅甸翡翠原石源头看货",
   description:
-    "萬祿珠寶 WANLU JADE，面向全球华人藏家，提供缅甸翡翠原石、半明料、改口料与高端色料。自然光视频、打灯视频、直播看货，先看清楚风险再决定。",
+    "萬祿珠寶 WANLU JADE，全球服務——提供缅甸翡翠原石、半明料、改口料与高端色料，面向全球华人藏家。自然光视频、打灯视频、直播看货，先看清楚风险再决定。",
   keywords: [
     "翡翠原石",
     "缅甸翡翠",
@@ -74,7 +75,21 @@ export default function RootLayout({
       lang="zh-CN"
       className={`${displaySerif.variable} ${boutiqueSerif.variable} ${cnSerif.variable} ${cnDisplay.variable} ${sans.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','952706571166981');fbq('track','PageView');`}
+        </Script>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=952706571166981&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+      </body>
     </html>
   );
 }
