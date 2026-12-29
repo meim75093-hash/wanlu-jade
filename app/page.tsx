@@ -339,5 +339,5 @@ const steps = [
 const trust = [
   { num: "10+", en: "Years on the ground", zh: "缅甸场口经验" },
   { num: "3000+", en: "Stones archived on video", zh: "块料子视频存档" },
-  { num: "全球", en: "Direct to collectors", zh: "华人藏家直邮" }
+  { num: "全球", en: "Global service, direct to collectors", zh: "全球服务，华人藏家直邮" }
 ];
