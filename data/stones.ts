@@ -99,5 +99,30 @@ export const stones: Stone[] = [
       light: "通透 · 边起冰",
       cut: "小窗扩开 · 不整切"
     }
+  },
+  {
+    id: "wl1001",
+    lot: "WL1001",
+    titleZh: "莫西沙 · 开窗晴底料",
+    titleEn: "Moshisha Windowed Rough, Clear Blue-Green Base",
+    category: "开窗料 · Windowed",
+    origin: "莫西沙场口",
+    mine: "莫西沙",
+    water: "晴底",
+    colorTone: "晴底",
+    kind: "開窗料",
+    weight: "12 kg",
+    cover: "/stones/wl1001.jpg",
+    estimate: "面议",
+    status: "AVAILABLE",
+    videoNote: "已存：多角度 / 压灯 / 开窗特写",
+    note: "莫西沙场口，白砂皮壳，多面开窗，窗口见晴底肉质，蓝绿清透。压灯整体通透，12 公斤大料，可取件方向多。种水细节以视频看货为准，先看清楚，再谈价格。",
+    noteEn: "Moshisha rough under a white sandy skin, windows opened on several faces showing a clear blue-green base. Strongly translucent under the lamp. 12 kg — room for several pieces. Judge the texture on live video first.",
+    specs: {
+      shell: "白砂皮 · 多面开窗",
+      color: "晴底 · 窗口见蓝绿",
+      light: "压灯通透 · 整体透光",
+      cut: "切法待议 · 先约视频商议"
+    }
   }
 ];
