@@ -37,6 +37,22 @@ export function StoneCard({ stone, index }: { stone: Stone; index: number }) {
           <span>Plate · 图版 {stone.lot}</span>
           <span>{stone.videoNote}</span>
         </div>
+        {stone.gallery && stone.gallery.length > 0 && (
+          <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
+            {stone.gallery.map((src, i) => (
+              <div className="frame relative aspect-square" key={`${src}-${i}`}>
+                <Image
+                  alt={`${stone.titleZh} · 圖 ${i + 2}`}
+                  className="object-cover"
+                  fill
+                  sizes="(min-width: 1024px) 15vw, 33vw"
+                  src={src}
+                  unoptimized
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Details column */}
@@ -54,9 +70,11 @@ export function StoneCard({ stone, index }: { stone: Stone; index: number }) {
         <h3 className="display mt-5 text-[28px] leading-[1.12] text-ink sm:text-[36px] lg:text-[40px]">
           {stone.titleZh}
         </h3>
-        <p className="display-italic mt-2 text-[15px] leading-snug text-ink-muted sm:text-[17px]">
-          {stone.titleEn}
-        </p>
+        {stone.titleEn && (
+          <p className="display-italic mt-2 text-[15px] leading-snug text-ink-muted sm:text-[17px]">
+            {stone.titleEn}
+          </p>
+        )}
 
         <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tracking-wide2 uppercase text-ink-muted">
           <span>{stone.category}</span>
@@ -80,15 +98,17 @@ export function StoneCard({ stone, index }: { stone: Stone; index: number }) {
         <p className="serif mt-6 text-[15px] leading-[1.85] text-ink-soft sm:text-base">
           {stone.note}
         </p>
-        <p className="display-italic mt-3 text-[13px] leading-[1.7] text-ink-muted sm:text-[14px]">
-          {stone.noteEn}
-        </p>
+        {stone.noteEn && (
+          <p className="display-italic mt-3 text-[13px] leading-[1.7] text-ink-muted sm:text-[14px]">
+            {stone.noteEn}
+          </p>
+        )}
 
         <dl className="mt-7">
-          <Row label="皮壳 Skin">{stone.specs.shell}</Row>
-          <Row label="色相 Colour">{stone.specs.color}</Row>
-          <Row label="灯下 Light">{stone.specs.light}</Row>
-          <Row label="切议 Cut">{stone.specs.cut}</Row>
+          {stone.specs.shell && <Row label="皮壳 Skin">{stone.specs.shell}</Row>}
+          {stone.specs.color && <Row label="色相 Colour">{stone.specs.color}</Row>}
+          {stone.specs.light && <Row label="灯下 Light">{stone.specs.light}</Row>}
+          {stone.specs.cut && <Row label="切议 Cut">{stone.specs.cut}</Row>}
           <Row label="估价 Estimate">{stone.estimate}</Row>
         </dl>
 
