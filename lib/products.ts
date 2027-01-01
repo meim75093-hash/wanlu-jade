@@ -14,7 +14,9 @@ import { stones as builtinStones, type Stone } from "@/data/stones";
  * - 貨號與內建資料相同（001/002/003/WL1001）時，標題、規格、英文說明等
  *   表格沒有的欄位由內建資料補齊，表格欄位以表格為準。
  */
-const SHEET_CSV_URL = process.env.PRODUCTS_SHEET_CSV_URL ?? "";
+const SHEET_CSV_URL =
+  process.env.PRODUCTS_SHEET_CSV_URL ??
+  "https://docs.google.com/spreadsheets/d/19xd0LTDHjuvh7MjKRtT_QIHwVm6v0pnXZdqbPra2r2c/export?format=csv&gid=0";
 
 export const PRODUCTS_REVALIDATE_SECONDS = 300;
 
