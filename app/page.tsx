@@ -8,10 +8,15 @@ import { Assistant } from "@/components/Assistant";
 import { VideoShowcase } from "@/components/VideoShowcase";
 import { OrderSheet } from "@/components/OrderSheet";
 import { OrderButton } from "@/components/OrderButton";
+import { getProducts } from "@/lib/products";
 
 const heroImage = "/stones/hero.jpg";
 
-export default function Home() {
+// 貨品每 5 分鐘重新讀一次 Google 表格商品庫（讀不到自動回退內建資料）
+export const revalidate = 300;
+
+export default async function Home() {
+  const products = await getProducts();
   return (
     <main id="top" className="pb-28 lg:pb-0">
       <Header />
@@ -104,7 +109,7 @@ export default function Home() {
           </div>
 
           <div className="mt-12">
-            <Catalogue />
+            <Catalogue stones={products} />
           </div>
 
           <div className="mt-20 border-t border-ink/85 pt-6 text-center">
@@ -275,7 +280,7 @@ export default function Home() {
         </div>
       </div>
 
-      <OrderSheet />
+      <OrderSheet stones={products} />
     </main>
   );
 }
