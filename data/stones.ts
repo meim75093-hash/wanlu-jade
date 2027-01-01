@@ -11,6 +11,8 @@ export type Stone = {
   kind: string;
   weight: string;
   cover: string;
+  /** 更多圖片（表格「更多圖片」欄）；內建資料沒有，由表格提供 */
+  gallery?: string[];
   estimate: string;
   status: "AVAILABLE" | "ON HOLD" | "RESERVED";
   videoNote: string;
