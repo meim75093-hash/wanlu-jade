@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
-import { stones, type Stone } from "@/data/stones";
+import { stones as builtinStones, type Stone } from "@/data/stones";
 import { ORDER_EVENT, WHATSAPP_NUMBER, type OrderEventDetail } from "@/lib/order";
 import { ScrollRow } from "@/components/ScrollRow";
 
@@ -21,7 +21,7 @@ const statusLabel: Record<Stone["status"], string> = {
   RESERVED: "已留"
 };
 
-export function OrderSheet() {
+export function OrderSheet({ stones = builtinStones }: { stones?: Stone[] }) {
   const [open, setOpen] = useState(false);
   const [stoneId, setStoneId] = useState<string>(stones[0].id);
   const [purpose, setPurpose] = useState<string>("");
