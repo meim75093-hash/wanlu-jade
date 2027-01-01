@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { stones, type Stone } from "@/data/stones";
+import { stones as builtinStones, type Stone } from "@/data/stones";
 import { StoneCard } from "@/components/StoneCard";
 import { ScrollRow } from "@/components/ScrollRow";
 
@@ -36,7 +36,7 @@ const FACETS: { key: FacetKey; label: string; en: string; options: string[] }[] 
 
 const ALL = "全部";
 
-export function Catalogue() {
+export function Catalogue({ stones = builtinStones }: { stones?: Stone[] }) {
   const [selected, setSelected] = useState<Record<FacetKey, string>>({
     mine: ALL,
     water: ALL,
@@ -44,18 +44,35 @@ export function Catalogue() {
     kind: ALL
   });
 
+  // 篩選值：既有清單打底（順序不變），表格數據裡出現的新值自動追加，
+  // 之後在表格填新種水/新色就能直接篩，不用改代碼。
+  const facets = useMemo(
+    () =>
+      FACETS.map((facet) => {
+        const extras = Array.from(
+          new Set(
+            stones
+              .map((stone) => stone[facet.key])
+              .filter((v) => v && !facet.options.includes(v))
+          )
+        );
+        return { ...facet, options: [...facet.options, ...extras] };
+      }),
+    [stones]
+  );
+
   const filtered = useMemo(
     () =>
       stones.filter((stone) =>
-        FACETS.every(
+        facets.every(
           (facet) =>
             selected[facet.key] === ALL || stone[facet.key] === selected[facet.key]
         )
       ),
-    [selected]
+    [selected, stones, facets]
   );
 
-  const isFiltering = FACETS.some((facet) => selected[facet.key] !== ALL);
+  const isFiltering = facets.some((facet) => selected[facet.key] !== ALL);
 
   function clearAll() {
     setSelected({ mine: ALL, water: ALL, colorTone: ALL, kind: ALL });
@@ -66,7 +83,7 @@ export function Catalogue() {
       {/* Filter bar — mobile first: each facet row scrolls horizontally */}
       <div className="border-y border-hairline py-5 sm:py-6" aria-label="按場口、种水、色、類型篩選">
         <div className="space-y-4">
-          {FACETS.map((facet) => (
+          {facets.map((facet) => (
             <div className="flex items-start gap-3" key={facet.key}>
               <span className="label-sm w-10 shrink-0 pt-3.5 text-ink-muted">
                 {facet.label}
